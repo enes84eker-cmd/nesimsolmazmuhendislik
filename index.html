@@ -356,6 +356,9 @@ footer .brand{color:#fff;margin:0}footer .brand img{height:38px}
 #desc{margin:0 0 6px;font-size:17px}
 .st{display:inline-block;border-radius:999px;padding:5px 13px;font:700 13.5px Inter,sans-serif;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
 .st.x{background:var(--sold);color:var(--mute)}
+#unitsBox h3{font-size:24px;margin:36px 0 16px}.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card .sc{font-style:normal;color:var(--green)}
+.gal figcaption{font-weight:600;color:var(--ink);font-size:15px}
 .lnk{display:inline-block;margin-top:14px;color:var(--blue);font-weight:600;text-decoration:none}
 @media(max-width:860px){.dgrid{grid-template-columns:1fr;gap:30px}}
 </style>
@@ -367,6 +370,7 @@ footer .brand{color:#fff;margin:0}footer .brand img{height:38px}
   </div></div>
   <div class="wrap">
     <div class="galw"><div class="gnav"><button type="button" id="gp" aria-label="Önceki fotoğraf">‹</button><button type="button" id="gn" aria-label="Sonraki fotoğraf">›</button></div><div class="gal" id="gal"></div></div>
+    <div id="unitsBox"></div>
     <div class="dgrid">
       <div>
         <h3>İlan bilgileri <span class="st" id="dStatus"></span></h3>
@@ -437,6 +441,23 @@ const B=[
   bilgi:[["Oda sayısı","1+1"],["Brüt / net","60 / 50 m²"],["Bulunduğu kat","3 (4 katlı)"],["Bina yaşı","0 – oturuma hazır"],["Isıtma","Klima"],["Banyo","1"],["Balkon","Var"],["Asansör","Var"],["Otopark","Açık otopark"],["Eşyalı","Hayır"]],
   acik:"Merkeze yakın, asansörlü yeni binada kiralık 1+1 daire."}
 ];
+
+/* Panorama Sitesi: kullanıcının Drive'dan gönderdiği fotoğraflar (12.12.2026) */
+const P="ilan/panorama/";
+B.unshift({id:"panorama-sitesi",site:true,tip:"Satılık Daire",ad:"Cumhuriyet Mahallesi Panorama Sitesi",mah:"Cumhuriyet Mahallesi",fiyat:"Fiyat için arayın",sat:false,units:["panorama-3-1","panorama-2-1"],
+  ozet:["2 satılık daire","3+1 ve 2+1","Ahmet Yesevi Cd."],pics:[["kapak", "Cumhuriyet Mahallesi Panorama Sitesi"], ["s01", "Site girişi – Ahmet Yesevi Caddesi"], ["s02", "Site bahçesi ve çardak"], ["s03", "Bina girişi"], ["s04", "Site kapısı"], ["s05", "Ahmet Yesevi Caddesi"], ["s06", "Cadde ve bisiklet yolu"], ["s07", "Kapalı otopark"], ["s08", "Asansör"], ["s09", "Merdiven holü"]],
+  bilgi:[["Konum","Ahmet Yesevi Caddesi üzeri"],["Satılık daire","2 daire (3+1 ve 2+1)"],["Asansör","Var"],["Otopark","Kapalı otopark"],["Ortak alan","Bahçe ve çardak"],["Site içinde","Evet"]],
+  acik:"Cumhuriyet Mahallesi'nde, Ahmet Yesevi Caddesi üzerinde bahçeli ve çardaklı bir site. Asansörlü binalar ve kapalı otopark. Sitede iki satılık dairemiz var: yerden ısıtmalı, ebeveyn banyolu 3+1 daire ve 2. blokta zemin kat 2+1 daire."},
+ {id:"panorama-3-1",parent:"panorama-sitesi",thumb:"d13",tip:"Satılık Daire",ad:"Panorama Sitesi – 3+1 ebeveyn banyolu daire",mah:"Cumhuriyet Mahallesi",fiyat:"Fiyat için arayın",sat:false,
+  ozet:["3+1","Ebeveyn banyolu","Yerden ısıtma"],pics:[["kapak", "Cumhuriyet Mahallesi Panorama Sitesi"], ["d01", "Giriş koridoru"], ["d02", "Giriş koridoru – eşyalı hali"], ["d03", "Koridor ve banyo girişi"], ["d04", "Banyo – tuvalet ve duşakabin"], ["d05", "Banyo – çamaşır makinesi alanı"], ["d06", "Misafir odası"], ["d07", "Misafir odası – eşyalı hali"], ["d08", "Açık mutfak ve salon"], ["d09", "Açık mutfak ve salon – eşyalı hali"], ["d10", "Salon – 2. açı"], ["d11", "Salon – 2. açı, eşyalı hali"], ["d12", "Salon – 3. açı"], ["d13", "Salon – 3. açı, eşyalı hali"], ["d14", "Amerikan mutfak"], ["d15", "Amerikan mutfak – beyaz eşyalı"], ["d16", "Çocuk odası"], ["d17", "Çocuk odası – eşyalı hali"], ["d18", "Ebeveyn yatak odası ve banyo girişi"], ["d19", "Ebeveyn banyosu"], ["d20", "Yatak odası"], ["d21", "Yatak odası – eşyalı hali"], ["d22", "Balkon"]],
+  bilgi:[["Oda sayısı","3+1"],["Mutfak","Amerikan (açık) mutfak"],["Isıtma","Yerden ısıtma"],["Banyo","Ebeveyn banyosu + genel banyo"],["Balkon","Var"],["Asansör","Var"],["Otopark","Kapalı otopark"],["Site","Bahçe ve çardak"],["Konum","Ahmet Yesevi Caddesi üzeri"]],
+  acik:"Panorama Sitesi'nde yerden ısıtmalı, Amerikan mutfaklı, ebeveyn banyolu 3+1 satılık daire. Asansörlü binada, kapalı otoparklı; sitede bahçe ve çardak alanı var. Eşyalı fotoğraflar dekorasyon fikri vermek için hazırlanmıştır."},
+ {id:"panorama-2-1",parent:"panorama-sitesi",tip:"Satılık Daire",ad:"Panorama Sitesi – 2+1 zemin kat daire",mah:"Cumhuriyet Mahallesi",fiyat:"Fiyat için arayın",sat:false,
+  ozet:["2+1","Zemin kat","Açık mutfak"],pics:[["kapak","Cumhuriyet Mahallesi Panorama Sitesi"]],
+  bilgi:[["Oda sayısı","2+1"],["Bulunduğu kat","Zemin kat"],["Blok","2. blok"],["Mutfak","Açık mutfak"],["Otopark","Kapalı otopark"],["Site","Bahçe ve çardak"],["Konum","Ahmet Yesevi Caddesi üzeri"]],
+  acik:"Panorama Sitesi'nin 2. blokunda, zemin katta açık mutfaklı 2+1 satılık daire. Dairenin fotoğrafları çok yakında eklenecek."});
+const pics=b=>b.pics?b.pics.map(([f,t])=>({src:P+f+".jpg",cap:t})):b.foto?Array.from({length:b.foto},(_,i)=>({src:`ilan/${b.shb}_${i+1}.jpg`,cap:"Fotoğraf "+(i+1)+" / "+b.foto})):null;
+const byId=id=>B.find(x=>x.id===id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const $=id=>document.getElementById(id);
 const isDukkan=b=>/Dükkân/.test(b.tip);
@@ -473,15 +494,15 @@ $("pn").addEventListener("click",()=>pstep(1));$("pp").addEventListener("click",
 /* Liste */
 let filt="Tümü";
 const tips=["Tümü",...new Set(B.map(b=>b.tip))];
-function chips(){$("chips").innerHTML=tips.map(m=>`<button type="button" class="chip" aria-pressed="${m===filt}" data-m="${esc(m)}">${esc(m)}${m==="Tümü"?"":` <span>${B.filter(b=>b.tip===m&&!b.sat).length}</span>`}</button>`).join("")}
+function chips(){$("chips").innerHTML=tips.map(m=>`<button type="button" class="chip" aria-pressed="${m===filt}" data-m="${esc(m)}">${esc(m)}${m==="Tümü"?"":` <span>${B.filter(b=>b.tip===m&&!b.sat&&!b.site).length}</span>`}</button>`).join("")}
 function card(b){return `<button type="button" class="card" data-id="${b.id}">
-  <div class="img">${b.foto?`<img src="ilan/${b.shb}_1.jpg" alt="${esc(b.ad)}" loading="lazy">`:photo(b,0,800,500)}<span class="tip">${esc(b.tip)}</span><span class="badge${b.sat?' off':''}">${b.sat?(/Kiralık/.test(b.tip)?'KİRALANDI':'SATILDI'):'AKTİF'}</span></div>
-  <div class="body"><div class="mh">${esc(b.mah)}</div><div class="ap">${esc(b.ad)}</div><div class="price">${esc(b.fiyat)}</div>
-  <div class="meta">${b.ozet.map(esc).join(" · ")}</div><span class="more">İlanı incele →</span></div></button>`}
+  <div class="img">${pics(b)?`<img src="${b.thumb?P+b.thumb+".jpg":pics(b)[0].src}" alt="${esc(b.ad)}" loading="lazy">`:photo(b,0,800,500)}<span class="tip">${esc(b.tip)}</span><span class="badge${b.sat?' off':''}">${b.sat?(/Kiralık/.test(b.tip)?'KİRALANDI':'SATILDI'):'AKTİF'}</span></div>
+  <div class="body"><div class="mh">${esc(b.mah)}</div><div class="ap">${esc(b.ad)}</div><div class="price">${b.site?`<em class="sc">${b.units.length} satılık daire</em>`:esc(b.fiyat)}</div>
+  <div class="meta">${b.ozet.map(esc).join(" · ")}</div><span class="more">${b.site?"Daireleri gör →":"İlanı incele →"}</span></div></button>`}
 function list(){
   const showSold=$("showSold").checked;
-  const rows=B.filter(b=>(filt==="Tümü"||b.tip===filt)&&(showSold||!b.sat)).sort((p,q)=>p.sat-q.sat);
-  $("cnt").textContent=B.filter(b=>!b.sat).length;
+  const rows=B.filter(b=>!b.parent&&(filt==="Tümü"||b.tip===filt)&&(showSold||!b.sat)).sort((p,q)=>p.sat-q.sat);
+  $("cnt").textContent=B.filter(b=>!b.sat&&!b.site).length;
   $("list").innerHTML=rows.length?`<div class="strip" id="strip">${rows.map(card).join("")}</div>`:`<p class="empty">Bu türde şu an aktif ilan yok.</p>`;
 }
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;filt=c.dataset.m;chips();list()});
@@ -495,21 +516,24 @@ const hdr=$("hdr");const onScroll=()=>hdr.classList.toggle("solid",scrollY>40);a
 
 /* Detay */
 let lastScroll=0;
+let cur=null;
 function open(b){
-  lastScroll=scrollY;
-  $("dMah").textContent=b.mah+" · "+b.tip;$("dName").textContent=b.ad;
-  $("dStats").innerHTML=`<div><b>${esc(b.fiyat)}</b>${/Kiralık/.test(b.tip)?'aylık kira':'satış fiyatı'}</div>`+b.ozet.map(o=>`<div><b>${esc(o)}</b></div>`).join("");
-  $("gal").innerHTML=b.foto?Array.from({length:b.foto},(_,i)=>`<figure><img src="ilan/${b.shb}_${i+1}.jpg" alt="${esc(b.ad)} – fotoğraf ${i+1}"><figcaption>Fotoğraf ${i+1} / ${b.foto}</figcaption></figure>`).join(""):FOTO.map((o,i)=>`<figure>${photo(b,i)}<figcaption>${esc(o)}</figcaption></figure>`).join("");
+  if(!$("dlg").classList.contains("open"))lastScroll=scrollY;cur=b;
+  $("dMah").textContent=b.mah+" · "+(b.site?"Site":b.tip);$("back").textContent=b.parent?"← "+byId(b.parent).ad:"← Tüm ilanlar";$("dName").textContent=b.ad;
+  $("dStats").innerHTML=(b.site?`<div><b>${b.units.length}</b>satılık daire</div>`:`<div><b>${esc(b.fiyat)}</b>${/^Fiyat/.test(b.fiyat)?'güncel fiyat':/Kiralık/.test(b.tip)?'aylık kira':'satış fiyatı'}</div>`)+b.ozet.map(o=>`<div><b>${esc(o)}</b></div>`).join("");
+  $("gal").innerHTML=b.pics?pics(b).map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join(""):b.foto?Array.from({length:b.foto},(_,i)=>`<figure><img src="ilan/${b.shb}_${i+1}.jpg" alt="${esc(b.ad)} – fotoğraf ${i+1}"><figcaption>Fotoğraf ${i+1} / ${b.foto}</figcaption></figure>`).join(""):FOTO.map((o,i)=>`<figure>${photo(b,i)}<figcaption>${esc(o)}</figcaption></figure>`).join("");
   $("specs").innerHTML=b.bilgi.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
   $("desc").textContent=b.acik;
   $("waAsk").href="https://wa.me/905322480435?text="+encodeURIComponent(b.ad+" ("+b.mah+", "+b.fiyat+") ilanı hakkında bilgi almak istiyorum.");
-  $("shb").href="https://www.sahibinden.com/ilan/"+b.shb+"/detay";
+  $("shb").style.display=b.shb?"":"none";if(b.shb)$("shb").href="https://www.sahibinden.com/ilan/"+b.shb+"/detay";
+  $("unitsBox").innerHTML=b.site?`<h3>Sitedeki satılık daireler</h3><div class="ugrid">${b.units.map(id=>card(byId(id))).join("")}</div>`:"";
   $("dStatus").className="st"+(b.sat?" x":"");$("dStatus").textContent=b.sat?(/Kiralık/.test(b.tip)?"Kiralandı":"Satıldı"):(/Kiralık/.test(b.tip)?"Kiralık":"Satılık");
   $("dlg").classList.add("open");$("dlg").scrollTop=0;document.body.style.overflow="hidden";$("back").focus();
 }
 function close(){$("dlg").classList.remove("open");document.body.style.overflow="";scrollTo(0,lastScroll)}
 function route(){const b=B.find(x=>x.id===location.hash.slice(1));b?open(b):$("dlg").classList.contains("open")&&close()}
-$("back").addEventListener("click",()=>{history.replaceState(null,"",location.pathname+"#satilik");close()});
+$("back").addEventListener("click",()=>{if(cur&&cur.parent){location.hash=cur.parent;return}history.replaceState(null,"",location.pathname+"#satilik");close()});
+$("unitsBox").addEventListener("click",e=>{const r=e.target.closest("[data-id]");if(r)location.hash=r.dataset.id});
 addEventListener("hashchange",route);
 addEventListener("keydown",e=>{if(!$("dlg").classList.contains("open"))return;if(e.key==="Escape")$("back").click();if(e.key==="ArrowRight")$("gn").click();if(e.key==="ArrowLeft")$("gp").click()});
 const step=dir=>{const g=$("gal"),w=g.querySelector("figure")?.offsetWidth||400;g.scrollBy({left:dir*(w+16),behavior:"smooth"})};
@@ -520,9 +544,9 @@ $("tv").addEventListener("click",()=>{try{document.fullscreenElement?document.ex
 
 /* Fotoğraf büyütme: tıkla aç, çift tıkla yakınlaş / uzaklaş, sürükle, kaydır */
 const lb=$("lb"),lbi=$("lbi"),lbv=$("lbv");let L=[],li=0,zm=false,tx=0,ty=0,ox=0,oy=0;const ZS=2.5;
-const lbApply=()=>{lbi.style.transformOrigin=ox+"px "+oy+"px";lbi.style.transform=zm?`translate(${tx}px,${ty}px) scale(${ZS})`:"none";lb.classList.toggle("z",zm);if(L.length)$("lbc").textContent=(li+1)+" / "+L.length+" · "+(zm?"sürükleyerek gezin, uzaklaştırmak için çift tıklayın":"yakınlaştırmak için çift tıklayın")};
+const lbApply=()=>{lbi.style.transformOrigin=ox+"px "+oy+"px";lbi.style.transform=zm?`translate(${tx}px,${ty}px) scale(${ZS})`:"none";lb.classList.toggle("z",zm);if(L.length)$("lbc").textContent=(L[li].alt?L[li].alt+" · ":"")+(li+1)+" / "+L.length+" · "+(zm?"sürükleyerek gezin, uzaklaştırmak için çift tıklayın":"yakınlaştırmak için çift tıklayın")};
 const lbShow=()=>{zm=false;tx=ty=0;lbi.src=L[li].src;lbi.alt=L[li].alt||"";lbApply()};
-function lbOpen(imgs,i){L=imgs.map(m=>({src:m.currentSrc||m.src,alt:m.alt}));li=i;lbShow();lb.classList.add("open");document.body.style.overflow="hidden"}
+function lbOpen(imgs,i){L=imgs.map(m=>({src:m.currentSrc||m.src,alt:m.closest("figure")?.querySelector("figcaption")?.textContent||m.alt}));li=i;lbShow();lb.classList.add("open");document.body.style.overflow="hidden"}
 function lbClose(){lb.classList.remove("open");if(!$("dlg").classList.contains("open"))document.body.style.overflow=""}
 const lbGo=d=>{if(L.length<2)return;li=(li+d+L.length)%L.length;lbShow()};
 $("lbx").addEventListener("click",lbClose);$("lbp").addEventListener("click",()=>lbGo(-1));$("lbn").addEventListener("click",()=>lbGo(1));
