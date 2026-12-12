@@ -343,16 +343,18 @@ footer .brand{color:#fff;margin:0}footer .brand img{height:38px}
 #dlg{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
 #dlg.open{display:block;animation:in .3s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(16px)}}
-.dhead{background:radial-gradient(900px 400px at 80% 0%,#0f4f86,var(--navy) 55%,var(--deep));color:#fff;padding-bottom:30px}
-.dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:78px}
+.dhead{background:radial-gradient(900px 400px at 80% 0%,#0f4f86,var(--navy) 55%,var(--deep));color:#fff;padding-bottom:18px}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .back{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:600}
 .dtop img{height:42px}
-.dhead small{color:#9fd3f5;font-weight:600;font-size:15px}
-.dhead h2{font-size:clamp(28px,4.4vw,50px);margin:10px 0 16px;max-width:22em}
-.dstats{display:flex;gap:34px;flex-wrap:wrap;font-size:14px;color:#a9c3da}
-.dstats b{display:block;font:300 32px/1.1 Montserrat,sans-serif;color:#fff}
-.dstats div:first-child b{font-weight:500;color:#7ee08a}
-.galw{padding-top:26px}
+.dhead small{color:#9fd3f5;font-weight:600;font-size:14px}
+.dhead h2{font-size:clamp(22px,3.2vw,38px);margin:4px 0 12px;max-width:26em}
+.dstats{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#a9c3da}
+.dstats div{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;display:flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.06)}
+.dstats b{font:600 14.5px/1.2 Montserrat,sans-serif;color:#fff}
+.dstats div:first-child b{color:#7ee08a}
+.galw{padding-top:16px}
+@media(max-width:700px){.dtop{min-height:56px}.back{padding:7px 14px;min-height:40px;font-size:14px}.dtop img{height:34px}.dhead h2{font-size:22px}.dhead{padding-bottom:14px}.galw{padding-top:12px}.gnav{display:none!important}.dstats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dstats div{flex:none}.dstats div span{display:none}.gal figure{flex-basis:88%}}
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .gal figure{flex:0 0 min(82%,700px);margin:0;scroll-snap-align:start}
 .gal svg,.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;height:auto;border-radius:16px;display:block}.gal img{object-fit:contain;background:var(--soft)}
@@ -531,8 +533,8 @@ let lastScroll=0;
 let cur=null;
 function open(b){
   if(!$("dlg").classList.contains("open"))lastScroll=scrollY;cur=b;
-  $("dMah").textContent=b.mah+" · "+(b.site?"Site":b.tip);$("back").textContent=b.parent?"← "+byId(b.parent).ad:"← Tüm ilanlar";$("dName").textContent=b.ad;
-  $("dStats").innerHTML=(b.site?`<div><b>${b.units.length}</b>satılık daire</div>`:`<div><b>${esc(b.fiyat)}</b>${/^Fiyat/.test(b.fiyat)?'güncel fiyat':/Kiralık/.test(b.tip)?'aylık kira':'satış fiyatı'}</div>`)+b.ozet.map(o=>`<div><b>${esc(o)}</b></div>`).join("");
+  $("dMah").textContent=b.mah+" · "+(b.site?"Site":b.tip);$("back").textContent=b.parent?"← Siteye dön":"← Tüm ilanlar";$("dName").textContent=b.ad;
+  $("dStats").innerHTML=(b.site?"":`<div><b>${esc(b.fiyat)}</b><span>${/^Fiyat/.test(b.fiyat)?'güncel fiyat':/Kiralık/.test(b.tip)?'aylık kira':'satış fiyatı'}</span></div>`)+b.ozet.map(o=>`<div><b>${esc(o)}</b></div>`).join("");
   $("gal").innerHTML=b.pics?pics(b).map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join(""):b.foto?Array.from({length:b.foto},(_,i)=>`<figure><img src="ilan/${b.shb}_${i+1}.jpg" alt="${esc(b.ad)} – fotoğraf ${i+1}"><figcaption>Fotoğraf ${i+1} / ${b.foto}</figcaption></figure>`).join(""):FOTO.map((o,i)=>`<figure>${photo(b,i)}<figcaption>${esc(o)}</figcaption></figure>`).join("");
   $("specs").innerHTML=b.bilgi.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
   $("desc").textContent=b.acik;
