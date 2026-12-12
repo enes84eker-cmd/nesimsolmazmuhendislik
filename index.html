@@ -44,6 +44,18 @@ footer::before{right:-40px;top:-50%;width:420px;aspect-ratio:640/420;opacity:.45
 :root[data-theme=dark] :is(#satilik,#hakkimizda,#iletisim)>.wrap{position:relative;z-index:1}
 #hakkimizda::before{left:-120px!important;right:auto!important;top:auto!important;bottom:-60px;transform:scaleX(-1)}
 </style>
+<style>
+/* Mevcut ilanlar: koyu lacivert zemin (beyaz yerine) */
+#satilik{--bg:#0f2c4a;--ink:#eef4fa;--mute:#a7bdd2;--line:#234567;--soft:#14365a;background:linear-gradient(180deg,#0a2540 0%,#071b30 100%);color:var(--ink);position:relative;overflow:hidden;padding-bottom:56px}
+#satilik::before{content:"";position:absolute;pointer-events:none;right:-80px;top:-40px;width:min(640px,85vw);aspect-ratio:640/420;background:var(--rib) no-repeat center/contain;opacity:.45;z-index:0}
+#satilik>.wrap{position:relative;z-index:1}
+#satilik .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#satilik .card{background:#0f2c4a;border-color:#234567}
+#satilik .card:hover{box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+#satilik .snav button{background:transparent;color:#fff;border-color:#2d5072}
+#satilik label.sw input{accent-color:var(--sky)}
+#projeler{margin-top:0!important}
+</style>
 </head>
 <body>
 
