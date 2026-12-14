@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>İlan Yönetimi · Nesim Solmaz Mühendislik</title>
+<link rel="icon" href="../fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2540;--deep:#061829;--blue:#1689d6;--sky:#3bb4ef;--red:#e3261c;--green:#2fae3c;--bg:#f3f6f9;--card:#fff;--ink:#0a2540;--mute:#5a6b7c;--line:#dfe6ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:Montserrat,sans-serif;margin:0}
+.top{background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 18px}
+.top img{height:42px}
+.top .nm{line-height:1.15}.top .nm b{font:800 15px Montserrat;letter-spacing:.06em;display:block}.top .nm small{opacity:.75;font-size:12px}
+.top .sp{flex:1}
+.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--red),var(--sky),var(--green))}
+.who{font-size:13px;opacity:.85;text-align:right}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.red{background:var(--red)}.btn.green{background:var(--green)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:8px}
+main{max-width:1180px;margin:auto;padding:22px 18px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.login{max-width:420px;margin:7vh auto}
+.login h1{font-size:22px;margin-bottom:4px}.login p{color:var(--mute);margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 5px}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,137,214,.15)}
+textarea{min-height:110px;resize:vertical}
+.msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;display:none}
+.msg.err{display:block;background:#fdecea;color:#9b1c13}.msg.ok{display:block;background:#e8f6ea;color:#1d6a27}
+.link{background:none;border:0;color:var(--blue);cursor:pointer;padding:0;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar h2{font-size:22px;margin-right:auto}
+.bar input{max-width:260px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mute)}.stats b{display:block;font:800 20px Montserrat;color:var(--ink)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.row.child{margin-left:34px}
+.row img,.row .noimg{width:96px;height:68px;object-fit:cover;border-radius:10px;background:#e6edf4;display:block}
+.row .t{font-weight:600;line-height:1.3}.row .s{font-size:13px;color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:#e8f1fa;color:var(--blue)}
+.tag.sold{background:#fdecea;color:var(--red)}.tag.hid{background:#eceff2;color:#56606b}.tag.ok{background:#e8f6ea;color:#1d6a27}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ord{display:flex;flex-direction:column;gap:2px}
+.ord button{border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:24px;cursor:pointer;font-size:12px}
+@media(max-width:760px){.row{grid-template-columns:72px 1fr}.row img,.row .noimg{width:72px;height:56px}.acts{grid-column:1/-1;justify-content:flex-start}.row.child{margin-left:14px}.top .nm small{display:none}.who{display:none}}
+/* Editör */
+.ed{position:fixed;inset:0;background:rgba(6,24,41,.55);z-index:50;display:none;overflow:auto;padding:24px 12px}
+.ed.open{display:block}
+.ed .box{max-width:920px;margin:auto;background:var(--bg);border-radius:18px;overflow:hidden}
+.ed .hd{background:var(--navy);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2}
+.ed .hd h3{flex:1;font-size:17px}
+.ed .bd{padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px;margin-bottom:14px}
+.sec h4{font:700 14px Montserrat;margin:14px 0 2px;color:var(--navy)}
+.hint{font-size:12.5px;color:var(--mute);margin:3px 0 0}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin:12px 0 0;cursor:pointer}
+.chk input{width:18px;height:18px}
+.kv{display:grid;grid-template-columns:1fr 1fr 34px;gap:8px;margin-top:8px}
+.kv button{border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+.drop{border:2px dashed #b9c8d8;border-radius:14px;padding:18px;text-align:center;color:var(--mute);margin-top:10px;cursor:pointer;background:#f8fbfe}
+.drop.on{border-color:var(--blue);background:#eef6fd}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.ph figure{margin:0;background:#f6f8fa;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.ph figure.cv{outline:3px solid var(--green)}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ph .cb{position:absolute;top:6px;left:6px;background:var(--green);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.ph input{border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 8px;font-size:12.5px}
+.ph .pa{display:flex;gap:4px;padding:6px;border-top:1px solid var(--line)}
+.ph .pa button{flex:1;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 0;cursor:pointer;font-size:12px}
+.ph .pa button.x{color:var(--red)}
+.ft{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;background:#fff;border-top:1px solid var(--line);position:sticky;bottom:0}
+.prog{font-size:13px;color:var(--mute);margin-top:8px}
+/* Onay kutusu */
+.mo{position:fixed;inset:0;background:rgba(6,24,41,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.mo.open{display:flex}.mo .card{max-width:420px;width:100%}.mo p{margin:8px 0 18px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;z-index:90;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="../mark.png" alt="Solmaz Grup">
+  <div class="nm"><b>İLAN YÖNETİMİ</b><small>Nesim Solmaz Mühendislik &amp; İnşaat</small></div>
+  <div class="sp"></div>
+  <div class="who hide" id="who"></div>
+  <a class="btn ghost sm" href="../" target="_blank" rel="noopener">Siteyi aç ↗</a>
+  <button class="btn ghost sm hide" id="out" type="button">Çıkış</button>
+</div></header>
+
+<main>
+  <!-- Giriş -->
+  <section class="card login hide" id="vLogin">
+    <h1>Giriş yapın</h1>
+    <p>İlanları eklemek ve düzenlemek için hesabınızla giriş yapın.</p>
+    <form id="fLogin">
+      <label for="le">E-posta</label><input type="email" id="le" autocomplete="username" required>
+      <label for="lp">Şifre</label><input type="password" id="lp" autocomplete="current-password" required>
+      <div style="margin-top:18px;display:flex;align-items:center;gap:14px"><button class="btn" type="submit">Giriş yap</button><button class="link" type="button" id="forgot">Şifremi unuttum</button></div>
+      <div class="msg" id="lm"></div>
+    </form>
+  </section>
+
+  <!-- Şifre belirleme (davet / sıfırlama) -->
+  <section class="card login hide" id="vPass">
+    <h1>Şifrenizi belirleyin</h1>
+    <p>Panele girişte kullanacağınız yeni şifreyi yazın (en az 8 karakter).</p>
+    <form id="fPass">
+      <label for="np">Yeni şifre</label><input type="password" id="np" autocomplete="new-password" minlength="8" required>
+      <label for="np2">Yeni şifre (tekrar)</label><input type="password" id="np2" autocomplete="new-password" minlength="8" required>
+      <div style="margin-top:18px"><button class="btn" type="submit">Şifreyi kaydet</button></div>
+      <div class="msg" id="pm"></div>
+    </form>
+  </section>
+
+  <!-- Yetki yok -->
+  <section class="card login hide" id="vNo">
+    <h1>Yetkiniz yok</h1>
+    <p>Bu hesap ilan yönetimi için tanımlı değil. Lütfen site yöneticinizle görüşün.</p>
+    <button class="btn line" type="button" id="out2">Çıkış yap</button>
+  </section>
+
+  <!-- Liste -->
+  <section class="hide" id="vList">
+    <div class="bar">
+      <h2>İlanlar</h2>
+      <input type="text" id="q" placeholder="Ara: mahalle, başlık…">
+      <button class="btn green" type="button" id="add">+ Yeni ilan</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+</main>
+
+<!-- Editör -->
+<div class="ed" id="ed" role="dialog" aria-modal="true" aria-labelledby="edT">
+  <div class="box">
+    <div class="hd"><h3 id="edT">Yeni ilan</h3><button class="btn ghost sm" type="button" id="edX">Kapat ✕</button></div>
+    <form id="fEd">
+    <div class="bd">
+      <div class="sec">
+        <h4>Temel bilgiler</h4>
+        <label for="fAd">İlan başlığı *</label><input type="text" id="fAd" required placeholder="Örn. Cumhuriyet Mahallesi'nde satılık 3+1">
+        <div class="grid2">
+          <div><label for="fTip">İlan türü *</label>
+            <select id="fTip" required>
+              <option>Satılık Daire</option><option>Kiralık Daire</option><option>Satılık Dükkân</option><option>Kiralık Dükkân</option>
+              <option>Satılık Villa</option><option>Satılık Müstakil Ev</option><option>Satılık Arsa</option><option>Satılık Ofis</option><option>Kiralık Ofis</option>
+            </select></div>
+          <div><label for="fMah">Mahalle *</label><input type="text" id="fMah" list="mahl" required placeholder="Örn. Cumhuriyet Mahallesi"></div>
+        </div>
+        <div class="grid2">
+          <div><label for="fFiyat">Fiyat *</label><input type="text" id="fFiyat" required placeholder="Örn. 4.250.000 TL  ·  26.000 TL / ay  ·  Fiyat için arayın"><p class="hint">Rakam yazarsanız otomatik "TL" eklenir.</p></div>
+          <div><label for="fShb">sahibinden ilan no (isteğe bağlı)</label><input type="text" id="fShb" inputmode="numeric" placeholder="Örn. 1354473263"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="fSat"> <span id="fSatL">Satıldı olarak işaretle</span></label>
+        <label class="chk"><input type="checkbox" id="fGizli"> Sitede gizle (taslak)</label>
+      </div>
+
+      <div class="sec">
+        <h4>Kısa özellikler (kartta görünür)</h4>
+        <div class="grid3"><input type="text" id="o1" placeholder="Örn. 3+1"><input type="text" id="o2" placeholder="Örn. 140 m²"><input type="text" id="o3" placeholder="Örn. 2. kat"></div>
+        <h4 style="margin-top:18px">Detaylı özellikler</h4>
+        <p class="hint">Sol tarafa başlık, sağ tarafa değer yazın (Örn. Isıtma → Kombi).</p>
+        <div id="kv"></div>
+        <button class="btn line sm" type="button" id="kvAdd" style="margin-top:10px">+ Özellik ekle</button>
+        <label for="fAcik">Açıklama</label><textarea id="fAcik" placeholder="Daireyi birkaç cümleyle anlatın."></textarea>
+      </div>
+
+      <div class="sec">
+        <h4>Fotoğraflar</h4>
+        <p class="hint">Yeşil çerçeveli fotoğraf kapak olarak kullanılır. Fotoğraflar otomatik küçültülür.</p>
+        <label class="chk"><input type="checkbox" id="fWm" checked> Yüklenen fotoğraflara logo filigranı ekle</label>
+        <div class="drop" id="drop">📷 Fotoğraf seçmek için tıklayın veya buraya sürükleyin<input type="file" id="file" accept="image/*" multiple class="hide"></div>
+        <div class="prog" id="prog"></div>
+        <div class="ph" id="ph"></div>
+      </div>
+
+      <div class="sec">
+        <h4>Site / blok bağlantısı (isteğe bağlı)</h4>
+        <label class="chk"><input type="checkbox" id="fSite"> Bu ilan bir site; içinde birden fazla daire listelenecek</label>
+        <label for="fParent">Bu daire şu sitenin içinde</label>
+        <select id="fParent"><option value="">— Bağımsız ilan —</option></select>
+        <p class="hint">Bir siteye bağlanan daireler ana listede değil, o sitenin sayfasında görünür.</p>
+      </div>
+      <div class="msg" id="em"></div>
+    </div>
+    <div class="ft"><button class="btn line" type="button" id="edC">Vazgeç</button><button class="btn" type="submit" id="edS">Kaydet</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="mo" id="mo"><div class="card"><h3 id="moT">Emin misiniz?</h3><p id="moP"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn line" type="button" id="moN">Vazgeç</button><button class="btn red" type="button" id="moY">Evet, sil</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<datalist id="mahl">
+  <option>Cumhuriyet Mahallesi</option><option>Güneş Mahallesi</option><option>Hacıilyas Mahallesi</option><option>Burgaz Mahallesi</option>
+  <option>İsmet Paşa Mahallesi</option><option>Hayıtlı Mahallesi</option><option>Hisarbaşı Mahallesi</option><option>Hoca Bedrettin Mahallesi</option>
+  <option>Kemikler Mahallesi</option><option>Ahmetçavuş Mahallesi</option><option>Aydınlıkevler Mahallesi</option><option>Emek Mahallesi</option>
+  <option>Hacıapti Mahallesi</option><option>Bahçeçe Mahallesi</option><option>Çamlık Mahallesi</option><option>Şair Mahallesi</option>
+  <option>Ören Mahallesi</option><option>Güllük Mahallesi</option><option>Boğaziçi Mahallesi</option><option>Selimiye Mahallesi</option>
+</datalist>
+
+<script src="supabase.js"></script>
+<script>
+(()=>{
+const {createClient}=window.supabase;
+const SB_URL="https://ahqcizehkrwqjwrpxgco.supabase.co",SB_KEY="sb_publishable_jcmkFS0oGyrJJQpy-vAgQA_NEXCl1iv",BUCKET="ilan-foto";
+const sb=createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:"implicit"}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const SITE=new URL("../",location.href).href;
+const abs=u=>/^https?:/.test(u)?u:SITE+u;
+let rows=[],cur=null,photos=[],removed=[],mode="";
+
+const views=["vLogin","vPass","vNo","vList"];
+const show=v=>views.forEach(x=>$(x).classList.toggle("hide",x!==v));
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)};
+const msg=(el,t,ok)=>{el.className="msg "+(ok?"ok":"err");el.textContent=t};
+const trErr=e=>{const m=(e&&e.message)||String(e);
+  if(/Invalid login/i.test(m))return"E-posta veya şifre hatalı.";
+  if(/Email not confirmed/i.test(m))return"E-posta adresi henüz onaylanmamış.";
+  if(/rate limit|security purposes/i.test(m))return"Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.";
+  if(/row-level security|permission/i.test(m))return"Bu işlem için yetkiniz yok.";
+  if(/should be different/i.test(m))return"Yeni şifre eskisinden farklı olmalı.";
+  if(/at least/i.test(m))return"Şifre en az 8 karakter olmalı.";
+  if(/Failed to fetch|NetworkError/i.test(m))return"İnternet bağlantısı yok gibi görünüyor.";
+  return m};
+
+/* ---------- Oturum ---------- */
+const hashType=new URLSearchParams(location.hash.slice(1)).get("type");
+if(hashType==="invite"||hashType==="recovery")mode="pass";
+const hashErr=new URLSearchParams(location.hash.slice(1)).get("error_description");
+
+sb.auth.onAuthStateChange((ev,s)=>{if(ev==="PASSWORD_RECOVERY")mode="pass";setTimeout(()=>route(s),0)});
+async function route(s){
+  if(s===undefined)s=(await sb.auth.getSession()).data.session;
+  if(!s){show("vLogin");$("who").classList.add("hide");$("out").classList.add("hide");
+    if(hashErr)msg($("lm"),"Bağlantının süresi dolmuş. Lütfen \"Şifremi unuttum\" ile yeni bağlantı isteyin.");return}
+  $("who").textContent=s.user.email;$("who").classList.remove("hide");$("out").classList.remove("hide");
+  if(mode==="pass"){show("vPass");return}
+  const {data}=await sb.from("yoneticiler").select("email").limit(1);
+  if(!data||!data.length){show("vNo");return}
+  show("vList");load();
+}
+$("fLogin").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$("lm").className="msg";
+  const {error}=await sb.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value});
+  b.disabled=false;if(error)msg($("lm"),trErr(error))});
+$("forgot").addEventListener("click",async()=>{const em=$("le").value.trim();if(!em){msg($("lm"),"Önce e-posta adresinizi yazın.");$("le").focus();return}
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+  error?msg($("lm"),trErr(error)):msg($("lm"),"Şifre yenileme bağlantısı e-postanıza gönderildi.",true)});
+$("fPass").addEventListener("submit",async e=>{e.preventDefault();
+  if($("np").value!==$("np2").value){msg($("pm"),"Şifreler aynı değil.");return}
+  const b=e.submitter;b.disabled=true;const {error}=await sb.auth.updateUser({password:$("np").value});b.disabled=false;
+  if(error){msg($("pm"),trErr(error));return}
+  mode="";history.replaceState(null,"",location.pathname);toast("Şifreniz kaydedildi");route()});
+const out=async()=>{await sb.auth.signOut();mode="";route(null)};
+$("out").addEventListener("click",out);$("out2").addEventListener("click",out);
+
+/* ---------- Liste ---------- */
+async function load(){
+  const {data,error}=await sb.from("ilanlar").select("id,sira,gizli,data,updated_at").order("sira").order("updated_at",{ascending:false});
+  if(error){toast(trErr(error));return}
+  rows=data;draw();
+}
+const isKira=d=>/Kiralık/.test(d.tip);
+function draw(){
+  const q=$("q").value.trim().toLocaleLowerCase("tr");
+  const match=r=>!q||[r.data.ad,r.data.mah,r.data.tip,r.data.fiyat].join(" ").toLocaleLowerCase("tr").includes(q);
+  const top=rows.filter(r=>!r.data.parent||!rows.some(p=>p.id===r.data.parent));
+  const real=rows.filter(r=>!r.data.site);
+  $("stats").innerHTML=`<div><b>${real.filter(r=>!r.data.sat&&!r.gizli).length}</b>yayında</div><div><b>${real.filter(r=>r.data.sat).length}</b>satıldı / kiralandı</div><div><b>${rows.filter(r=>r.gizli).length}</b>gizli</div>`;
+  let h="";
+  top.forEach((r,i)=>{
+    const kids=rows.filter(k=>k.data.parent===r.id);
+    if(match(r)||kids.some(match)){h+=rowHTML(r,i,top.length,false);kids.forEach(k=>h+=rowHTML(k,-1,0,true))}
+  });
+  $("rows").innerHTML=h||`<div class="card" style="text-align:center;color:var(--mute)">İlan bulunamadı.</div>`;
+}
+function rowHTML(r,i,n,child){
+  const d=r.data,img=d.img&&d.img.length?abs((d.img[d.kapak]||d.img[0]).u):"";
+  const tags=[d.site?`<span class="tag">SİTE</span>`:"",d.sat?`<span class="tag sold">${isKira(d)?"KİRALANDI":"SATILDI"}</span>`:(d.site?"":`<span class="tag ok">AKTİF</span>`),r.gizli?`<span class="tag hid">GİZLİ</span>`:""].join("");
+  return `<div class="row${child?" child":""}" data-id="${esc(r.id)}">
+    ${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="noimg"></div>`}
+    <div><div class="t">${esc(d.ad)}</div><div class="s">${esc(d.mah)} · ${esc(d.tip)} · <b>${esc(d.fiyat)}</b></div><div class="tags">${tags}</div></div>
+    <div class="acts">
+      ${child?"":`<div class="ord"><button type="button" data-a="up" title="Yukarı taşı" ${i===0?"disabled":""}>▲</button><button type="button" data-a="down" title="Aşağı taşı" ${i===n-1?"disabled":""}>▼</button></div>`}
+      <button class="btn sm" type="button" data-a="edit">Düzenle</button>
+      ${d.site?"":`<button class="btn sm ${d.sat?"line":"red"}" type="button" data-a="sat">${d.sat?"Tekrar aktif yap":(isKira(d)?"Kiralandı":"Satıldı")}</button>`}
+      <button class="btn sm line" type="button" data-a="gizli">${r.gizli?"Göster":"Gizle"}</button>
+      <button class="btn sm line" type="button" data-a="sil" style="color:var(--red)">Sil</button>
+    </div></div>`;
+}
+$("q").addEventListener("input",draw);
+$("rows").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;const r=rows.find(x=>x.id===b.closest(".row").dataset.id);if(!r)return;const a=b.dataset.a;
+  if(a==="edit")return openEd(r);
+  if(a==="sat"){r.data.sat=!r.data.sat;return patch(r,{data:r.data},r.data.sat?(isKira(r.data)?"Kiralandı olarak işaretlendi":"Satıldı olarak işaretlendi"):"İlan tekrar aktif")}
+  if(a==="gizli")return patch(r,{gizli:!r.gizli},r.gizli?"İlan sitede gösteriliyor":"İlan gizlendi");
+  if(a==="sil")return ask(`"${r.data.ad}" ilanı ve fotoğrafları kalıcı olarak silinecek. Bunun yerine "Gizle" ile sitede saklayabilir ya da "Satıldı" olarak işaretleyebilirsiniz.`,()=>del(r));
+  if(a==="up"||a==="down")return move(r,a==="up"?-1:1);
+});
+async function patch(r,ch,ok){b0(true);const {error}=await sb.from("ilanlar").update(ch).eq("id",r.id);b0(false);if(error){toast(trErr(error));return load()}toast(ok);load()}
+const b0=on=>document.body.style.cursor=on?"wait":"";
+async function move(r,dir){
+  const top=rows.filter(x=>!x.data.parent||!rows.some(p=>p.id===x.data.parent));const i=top.indexOf(r),j=i+dir;if(j<0||j>=top.length)return;
+  [top[i],top[j]]=[top[j],top[i]];b0(true);
+  const ups=top.map((x,k)=>({id:x.id,s:(k+1)*10})).filter(u=>rows.find(x=>x.id===u.id).sira!==u.s);
+  for(const u of ups){const {error}=await sb.from("ilanlar").update({sira:u.s}).eq("id",u.id);if(error){toast(trErr(error));break}}
+  b0(false);load();
+}
+const storagePath=u=>{const m=String(u).match(/\/storage\/v1\/object\/public\/ilan-foto\/(.+)$/);return m?decodeURIComponent(m[1]):null};
+async function del(r){
+  const kids=rows.filter(k=>k.data.parent===r.id);
+  const paths=(r.data.img||[]).map(x=>storagePath(x.u)).filter(Boolean);
+  const {error}=await sb.from("ilanlar").delete().eq("id",r.id);if(error){toast(trErr(error));return}
+  if(paths.length)await sb.storage.from(BUCKET).remove(paths);
+  for(const k of kids){k.data.parent=null;delete k.data.parent;await sb.from("ilanlar").update({data:k.data}).eq("id",k.id)}
+  toast("İlan silindi");load();
+}
+let onYes=null;
+function ask(t,fn){$("moP").textContent=t;onYes=fn;$("mo").classList.add("open");$("moN").focus()}
+$("moN").addEventListener("click",()=>$("mo").classList.remove("open"));
+$("moY").addEventListener("click",()=>{$("mo").classList.remove("open");onYes&&onYes()});
+
+/* ---------- Editör ---------- */
+function kvRow(k="",v=""){const d=document.createElement("div");d.className="kv";d.innerHTML=`<input type="text" placeholder="Başlık" value="${esc(k)}"><input type="text" placeholder="Değer" value="${esc(v)}"><button type="button" title="Sil">✕</button>`;d.querySelector("button").onclick=()=>d.remove();$("kv").appendChild(d)}
+$("kvAdd").addEventListener("click",()=>kvRow());
+const DEF=[["Oda sayısı",""],["Brüt / net",""],["Bulunduğu kat",""],["Bina yaşı",""],["Isıtma",""],["Banyo",""],["Balkon",""],["Asansör",""],["Otopark",""],["Aidat",""],["Krediye uygun",""],["Tapu",""]];
+function satLabel(){$("fSatL").textContent=/Kiralık/.test($("fTip").value)?"Kiralandı olarak işaretle":"Satıldı olarak işaretle"}
+$("fTip").addEventListener("change",satLabel);
+function openEd(r){
+  cur=r||null;const d=r?r.data:{};removed=[];
+  $("edT").textContent=r?"İlanı düzenle":"Yeni ilan";
+  $("fAd").value=d.ad||"";$("fTip").value=d.tip||"Satılık Daire";$("fMah").value=d.mah||"";$("fFiyat").value=d.fiyat||"";$("fShb").value=d.shb||"";
+  $("fSat").checked=!!d.sat;$("fGizli").checked=!!(r&&r.gizli);satLabel();
+  const o=d.ozet||[];$("o1").value=o[0]||"";$("o2").value=o[1]||"";$("o3").value=o[2]||"";
+  $("kv").innerHTML="";(d.bilgi&&d.bilgi.length?d.bilgi:DEF).forEach(([k,v])=>kvRow(k,v));
+  $("fAcik").value=d.acik||"";
+  photos=(d.img||[]).map(x=>({u:x.u,c:x.c||""}));const k=d.kapak||0;if(k&&photos[k]){const [p]=photos.splice(k,1);photos.unshift(p)}
+  drawPh();$("prog").textContent="";
+  $("fSite").checked=!!d.site;
+  $("fParent").innerHTML=`<option value="">— Bağımsız ilan —</option>`+rows.filter(x=>x.data.site&&(!r||x.id!==r.id)).map(x=>`<option value="${esc(x.id)}">${esc(x.data.ad)}</option>`).join("");
+  $("fParent").value=d.parent||"";
+  $("em").className="msg";$("ed").classList.add("open");document.body.style.overflow="hidden";$("ed").scrollTop=0;setTimeout(()=>$("fAd").focus(),50);
+}
+function closeEd(){$("ed").classList.remove("open");document.body.style.overflow=""}
+$("add").addEventListener("click",()=>openEd(null));
+$("edX").addEventListener("click",closeEd);$("edC").addEventListener("click",closeEd);
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("mo").classList.contains("open"))$("mo").classList.remove("open");else if($("ed").classList.contains("open"))closeEd()}});
+
+function drawPh(){
+  $("ph").innerHTML=photos.map((p,i)=>`<figure class="${i===0?"cv":""}" data-i="${i}">${i===0?`<span class="cb">KAPAK</span>`:""}<img src="${esc(p.prev||abs(p.u))}" alt=""><input type="text" placeholder="Açıklama (Örn. Salon)" value="${esc(p.c)}" data-i="${i}">
+    <div class="pa"><button type="button" data-p="l" title="Sola">◀</button>${i?`<button type="button" data-p="k">Kapak yap</button>`:""}<button type="button" data-p="r" title="Sağa">▶</button><button type="button" data-p="x" class="x" title="Kaldır">✕</button></div></figure>`).join("");
+}
+$("ph").addEventListener("input",e=>{const i=e.target.dataset.i;if(i!=null&&photos[i])photos[i].c=e.target.value});
+$("ph").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;const i=+b.closest("figure").dataset.i,a=b.dataset.p;
+  if(a==="x"){const [p]=photos.splice(i,1);if(p.u)removed.push(p.u)}
+  if(a==="k"){const [p]=photos.splice(i,1);photos.unshift(p)}
+  if(a==="l"&&i>0)[photos[i-1],photos[i]]=[photos[i],photos[i-1]];
+  if(a==="r"&&i<photos.length-1)[photos[i+1],photos[i]]=[photos[i],photos[i+1]];
+  drawPh()});
+$("drop").addEventListener("click",e=>{if(e.target.id!=="file")$("file").click()});
+$("file").addEventListener("change",e=>{addFiles([...e.target.files]);e.target.value=""});
+["dragover","dragenter"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.add("on")}));
+["dragleave","drop"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.remove("on")}));
+$("drop").addEventListener("drop",e=>addFiles([...e.dataTransfer.files].filter(f=>/^image\//.test(f.type))));
+
+let logoImg=null;
+const loadLogo=()=>logoImg||(logoImg=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src="../logo.png"}));
+async function prep(file,wm){
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"}).catch(()=>null);
+  let src=bmp;if(!src){src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+  const W=src.width,H=src.height,sc=Math.min(1,1920/Math.max(W,H)),w=Math.round(W*sc),h=Math.round(H*sc);
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,w,h);
+  if(wm){const L=await loadLogo();if(L){const r=L.width/L.height;
+    let lh=Math.min(h,w)*.42,lw=lh*r;x.globalAlpha=.20;x.drawImage(L,(w-lw)/2,(h-lh)/2,lw,lh);
+    lh=Math.min(h,w)*.11;lw=lh*r;x.globalAlpha=.70;x.drawImage(L,w-lw-Math.round(w*.025),h-lh-Math.round(w*.025),lw,lh);x.globalAlpha=1}}
+  return await new Promise(res=>c.toBlob(res,"image/jpeg",.85));
+}
+let pending=0;
+async function addFiles(files){
+  if(!files.length)return;const wm=$("fWm").checked;pending+=files.length;$("edS").disabled=true;
+  for(const f of files){
+    $("prog").textContent=`Fotoğraflar hazırlanıyor… (${pending} kaldı)`;
+    try{const blob=await prep(f,wm);photos.push({blob,prev:URL.createObjectURL(blob),c:""});drawPh()}catch(err){toast("Bir fotoğraf açılamadı: "+f.name)}
+    pending--;
+  }
+  $("prog").textContent=`${photos.filter(p=>p.blob).length} yeni fotoğraf kaydetmeye hazır.`;$("edS").disabled=false;
+}
+const slug=s=>s.toLocaleLowerCase("tr").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48);
+function fiyatFmt(v){v=v.trim();if(/^[\d.\s]+$/.test(v)){const n=v.replace(/[.\s]/g,"");return Number(n).toLocaleString("tr-TR")+" TL"}return v}
+$("fEd").addEventListener("submit",async e=>{
+  e.preventDefault();const S=$("edS");S.disabled=true;$("em").className="msg";
+  try{
+    const id=cur?cur.id:(slug($("fMah").value.replace(/ Mahallesi/i,"")+" "+$("fAd").value)||"ilan")+"-"+Math.random().toString(36).slice(2,6);
+    const news=photos.filter(p=>p.blob);let k=0;
+    for(const p of news){k++;$("prog").textContent=`Fotoğraflar yükleniyor… ${k} / ${news.length}`;
+      const path=`${id}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+      const {error}=await sb.storage.from(BUCKET).upload(path,p.blob,{contentType:"image/jpeg",cacheControl:"31536000"});
+      if(error)throw error;p.u=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;delete p.blob;
+    }
+    const bilgi=[...$("kv").querySelectorAll(".kv")].map(d=>[...d.querySelectorAll("input")].map(i=>i.value.trim())).filter(([a,b])=>a&&b);
+    const d=Object.assign({},cur?cur.data:{},{
+      tip:$("fTip").value,ad:$("fAd").value.trim(),mah:$("fMah").value.trim(),fiyat:fiyatFmt($("fFiyat").value),sat:$("fSat").checked,
+      ozet:[$("o1").value,$("o2").value,$("o3").value].map(s=>s.trim()).filter(Boolean),bilgi,acik:$("fAcik").value.trim(),
+      img:photos.map(p=>({u:p.u,c:p.c.trim()})),kapak:0});
+    const shb=$("fShb").value.replace(/\D/g,"");if(shb)d.shb=shb;else delete d.shb;
+    if($("fSite").checked)d.site=true;else delete d.site;
+    const par=$("fParent").value;if(par&&!d.site)d.parent=par;else delete d.parent;
+    const rec={id,data:d,gizli:$("fGizli").checked};
+    if(!cur){const mn=rows.reduce((m,r)=>Math.min(m,r.sira),1000);rec.sira=mn-10}
+    const {error}=cur?await sb.from("ilanlar").update(rec).eq("id",id):await sb.from("ilanlar").insert(rec);
+    if(error)throw error;
+    const rm=removed.map(storagePath).filter(Boolean);if(rm.length)await sb.storage.from(BUCKET).remove(rm);
+    closeEd();toast(cur?"İlan güncellendi":"İlan eklendi");load();
+  }catch(err){msg($("em"),trErr(err))}
+  finally{S.disabled=false;$("prog").textContent=""}
+});
+
+})();
+</script>
+</body>
+</html>
