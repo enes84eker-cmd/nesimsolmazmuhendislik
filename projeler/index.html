@@ -40,6 +40,7 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
 .thumbs img{aspect-ratio:16/10;border-radius:10px;opacity:.75;transition:opacity .2s}
 .thumbs img.on,.thumbs img:hover{opacity:1;outline:3px solid var(--blue);outline-offset:-3px}
 .proj h2{font-size:clamp(26px,3vw,38px);margin:14px 0 18px}
+.mah{margin:-8px 0 18px;color:var(--mute);font-weight:500;display:flex;align-items:center;gap:6px}
 .nums{display:flex;gap:28px;margin-bottom:22px;flex-wrap:wrap}
 .nums div{font-size:14px;color:var(--mute)}.nums b{display:block;font:700 36px/1 Montserrat,sans-serif;color:var(--navy);margin-bottom:4px}
 .aile{font:700 20px/1.35 Montserrat,sans-serif;color:var(--navy);border-left:4px solid var(--green);padding:4px 0 4px 16px;margin:0}
@@ -89,7 +90,7 @@ L.innerHTML=B.map(function(p){
   return '<section class="proj" id="'+esc(p.id)+'"><div class="wrap pgrid">'+
    '<div class="gal"><img class="main" src="'+f[0]+'" alt="'+esc(p.ad)+'">'+
    (f.length>1?'<div class="thumbs">'+f.map(function(x,i){return '<img src="'+x+'" alt="" loading="lazy"'+(i?'':' class="on"')+'>'}).join('')+'</div>':'')+'</div>'+
-   '<div><div class="ribbon"><i></i><i></i><i></i></div><h2>'+esc(p.ad)+'</h2>'+
+   '<div><div class="ribbon"><i></i><i></i><i></i></div><h2>'+esc(p.ad)+'</h2>'+(p.mah?'<p class="mah"><span>📍</span>'+esc(p.mah)+' Mahallesi, Milas</p>':'')+
    '<div class="nums">'+(p.yil?'<div><b>'+p.yil+'</b>yapım yılı</div>':'')+'<div><b>'+p.blok+'</b>blok</div><div><b>'+p.daire+'</b>daire</div></div>'+
    '<p class="aile"><em>'+p.daire+' daire</em> ile '+p.daire+' aileyi konut sahibi yaptık.</p>'+(p.konum?'<div class="loc"><a class="lb1" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+p.konum.join(',')+'">📍 Yerinde gör</a><a class="lb2" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.konum.join(',')+'">🧭 Yol tarifi al</a></div>':'')+'</div>'+
   '</div></section>'}).join('');
