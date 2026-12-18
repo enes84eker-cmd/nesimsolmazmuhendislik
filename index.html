@@ -77,7 +77,7 @@ nav a:hover{opacity:1;background:rgba(127,160,190,.16)}
 <header id="hdr">
   <div class="wrap">
     <a class="brand" href="#"><img src="mark.png" alt="Solmaz Grup logosu"><span><b>SOLMAZ GRUP</b><small>Nesim Solmaz Mühendislik</small></span></a>
-    <nav><a href="#satilik">Satılık</a><a href="#projeler">Projeler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
+    <nav><a href="#satilik">Satılık</a><a href="#projeler">Projeler</a><a href="projeler/">Tamamlananlar</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
     <button id="tv" type="button">Tam ekran</button>
   </div>
 </header>
@@ -119,6 +119,51 @@ nav a:hover{opacity:1;background:rgba(127,160,190,.16)}
     </div>
   </div>
 </section>
+<style>
+#imza{background:linear-gradient(180deg,#061829,#0a2540);color:#fff;padding:54px 0 50px;position:relative;overflow:hidden}
+#imza .ih{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+#imza h2{font-size:clamp(24px,3vw,36px);margin-top:12px}
+#imza .ih p{margin:8px 0 0;color:#b9cde0;max-width:36em}
+#imza .tot{display:flex;gap:30px}
+#imza .tot div{font-size:14px;color:#9fb6cc}#imza .tot b{display:block;font:300 44px/1 Montserrat,sans-serif;color:#fff;margin-bottom:4px}
+.mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-t{display:flex;gap:16px;width:max-content;animation:mq var(--d,60s) linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq a{flex:0 0 auto;width:clamp(280px,34vw,460px);position:relative;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;display:block}
+.mq img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .6s}
+.mq a:hover img{transform:scale(1.04)}
+.mq a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(6,24,41,.85))}
+.mq span{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;font:700 17px/1.2 Montserrat,sans-serif}
+.mq span small{display:block;font:500 13px Inter,sans-serif;color:#cfe0ef;margin-top:4px}
+#imza .go{display:flex;justify-content:center;margin-top:30px}
+#imza .go a{background:#fff;color:var(--navy)}
+@media(max-width:700px){#imza .tot b{font-size:34px}}
+</style>
+<section id="imza">
+  <div class="wrap">
+    <div class="ih">
+      <div><div class="ribbon"><i></i><i></i><i></i></div><h2>Daha önce imzamızı attığımız projelerimiz</h2><p>Milas'ta tamamlayıp sahiplerine teslim ettiğimiz siteler.</p></div>
+      <div class="tot"><div><b id="iP">–</b>tamamlanan proje</div><div><b id="iD">–</b>aile ev sahibi oldu</div></div>
+    </div>
+  </div>
+  <div class="mq" aria-label="Tamamlanan projelerden fotoğraflar"><div class="mq-t" id="mqT"></div></div>
+  <div class="wrap go"><a class="btn" href="projeler/">Tamamlanan projeleri gör →</a></div>
+</section>
+<script src="biten.js"></script>
+<script>
+(function(){var B=window.BITEN||[];if(!B.length){document.getElementById('imza').hidden=true;return}
+var T=document.getElementById('mqT'),items=[];
+B.forEach(function(p){p.foto.forEach(function(f){items.push({p:p,f:f})})});
+var base=items.slice();while(items.length<8)items=items.concat(base);
+var h=items.map(function(x){return '<a href="projeler/#'+x.p.id+'"><img src="'+x.f+'" alt="'+x.p.ad+'" loading="lazy"><span>'+x.p.ad+'<small>'+x.p.daire+' daire · '+x.p.blok+' blok</small></span></a>'}).join('');
+T.innerHTML=h+h.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
+T.style.setProperty('--d',(items.length*6)+'s');
+document.getElementById('iP').textContent=B.length;
+document.getElementById('iD').textContent=B.reduce(function(a,p){return a+p.daire},0);
+})();
+</script>
+
 
 <style>
 #satilik{padding:30px 0 40px}
