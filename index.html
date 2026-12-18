@@ -154,9 +154,9 @@ nav a:hover{opacity:1;background:rgba(127,160,190,.16)}
 <script>
 (function(){var B=window.BITEN||[];if(!B.length){document.getElementById('imza').hidden=true;return}
 var T=document.getElementById('mqT'),items=[];
-B.forEach(function(p){p.foto.forEach(function(f){items.push({p:p,f:f})})});
+B.forEach(function(p){p.foto.slice(0,2).forEach(function(f){items.push({p:p,f:f})})});
 var base=items.slice();while(items.length<8)items=items.concat(base);
-var h=items.map(function(x){return '<a href="projeler/#'+x.p.id+'"><img src="'+x.f+'" alt="'+x.p.ad+'" loading="lazy"><span>'+x.p.ad+'<small>'+x.p.daire+' daire · '+x.p.blok+' blok</small></span></a>'}).join('');
+var h=items.map(function(x){return '<a href="projeler/#'+x.p.id+'"><img src="'+x.f+'" alt="'+x.p.ad+'" loading="lazy"><span>'+x.p.ad+'<small>'+(x.p.yil?x.p.yil+' · ':'')+x.p.daire+' daire · '+x.p.blok+' blok</small></span></a>'}).join('');
 T.innerHTML=h+h.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
 T.style.setProperty('--d',(items.length*6)+'s');
 document.getElementById('iP').textContent=B.length;
