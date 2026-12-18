@@ -45,6 +45,20 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
 .nums div{font-size:14px;color:var(--mute)}.nums b{display:block;font:700 36px/1 Montserrat,sans-serif;color:var(--navy);margin-bottom:4px}
 .aile{font:700 20px/1.35 Montserrat,sans-serif;color:var(--navy);border-left:4px solid var(--green);padding:4px 0 4px 16px;margin:0}
 .aile em{font-style:normal;color:var(--green)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:12px;padding:28px 0 44px}
+.prow{display:flex;gap:16px;align-items:center;padding:10px 14px 10px 10px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
+.prow:hover{box-shadow:0 14px 30px -14px rgba(10,37,64,.35);transform:translateY(-2px)}
+.prow img{width:160px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;flex:none;display:block}
+.prow .pt{flex:1}
+.prow h3{font-size:18px;margin-bottom:4px}
+.prow .y{font:700 16px Montserrat,sans-serif;color:var(--blue)}
+.prow small{color:var(--mute);font-size:14px}
+.prow .pm{font-size:13px;color:var(--mute);margin-top:3px}
+.prow .ar{font-size:28px;color:var(--mute);line-height:1}
+.geri{display:inline-flex;margin:22px 0 0;color:var(--navy);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px}
+#list .proj{border-bottom:0;padding:28px 0 56px}
+.top{padding:40px 0 40px!important}
+@media(max-width:600px){.prow img{width:112px}.prow h3{font-size:16px}.prow{gap:12px}}
 .loc{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.loc a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}.loc .lb1{background:var(--navy);color:#fff}.loc .lb2{border:1px solid var(--line);color:var(--navy);background:#fff}
 .cta{background:var(--deep);color:#fff;padding:56px 0;text-align:center}
 .cta p{color:#b9cde0;margin:10px 0 24px}
@@ -83,26 +97,39 @@ footer{background:#040f1b;color:#8ea4b9;font-size:14px;padding:22px 0;text-align
 <script>document.write('<script src="../biten.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
-var ALL=window.BITEN||[],B=ALL.filter(function(p){return p.foto&&p.foto.length}).sort(function(a,b){return b.yil-a.yil}),L=document.getElementById('list');
+var ALL=window.BITEN||[],B=ALL.filter(function(p){return p.foto&&p.foto.length}).sort(function(a,b){return b.yil-a.yil}),L=document.getElementById('list'),TOP=document.querySelector('.top');
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-L.innerHTML=B.map(function(p){
+function listHTML(){
+  return '<div class="wrap"><div class="plist">'+B.map(function(p){
+    return '<a class="prow" href="#'+esc(p.id)+'"><img src="../'+p.foto[0]+'" alt="'+esc(p.ad)+'" loading="lazy">'+
+      '<div class="pt"><h3>'+esc(p.ad)+'</h3><span class="y">'+p.yil+'</span> <small>('+p.blok+' blok · '+p.daire+' daire)</small>'+
+      (p.mah?'<div class="pm">📍 '+esc(p.mah)+' Mahallesi</div>':'')+'</div><span class="ar">›</span></a>'}).join('')+'</div></div>';
+}
+function detHTML(p){
   var f=p.foto.map(function(x){return '../'+x});
-  return '<section class="proj" id="'+esc(p.id)+'"><div class="wrap pgrid">'+
+  return '<div class="wrap"><a class="geri" href="#">← Tüm projeler</a></div><section class="proj" id="d-'+esc(p.id)+'"><div class="wrap pgrid">'+
    '<div class="gal"><img class="main" src="'+f[0]+'" alt="'+esc(p.ad)+'">'+
    (f.length>1?'<div class="thumbs">'+f.map(function(x,i){return '<img src="'+x+'" alt="" loading="lazy"'+(i?'':' class="on"')+'>'}).join('')+'</div>':'')+'</div>'+
    '<div><div class="ribbon"><i></i><i></i><i></i></div><h2>'+esc(p.ad)+'</h2>'+(p.mah?'<p class="mah"><span>📍</span>'+esc(p.mah)+' Mahallesi, Milas</p>':'')+
-   '<div class="nums">'+(p.yil?'<div><b>'+p.yil+'</b>yapım yılı</div>':'')+'<div><b>'+p.blok+'</b>blok</div><div><b>'+p.daire+'</b>daire</div></div>'+
+   '<div class="nums"><div><b>'+p.yil+'</b>yapım yılı</div><div><b>'+p.blok+'</b>blok</div><div><b>'+p.daire+'</b>daire</div></div>'+
    '<p class="aile"><em>'+p.daire+' daire</em> ile '+p.daire+' aileyi konut sahibi yaptık.</p>'+(p.konum?'<div class="loc"><a class="lb1" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+p.konum.join(',')+'">📍 Yerinde gör</a><a class="lb2" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.konum.join(',')+'">🧭 Yol tarifi al</a></div>':'')+'</div>'+
-  '</div></section>'}).join('');
+  '</div></section>';
+}
+var lastY=0;
+function route(){
+  var id=decodeURIComponent(location.hash.slice(1)),p=B.filter(function(x){return x.id===id})[0];
+  if(p){lastY=lastY||window.scrollY;L.innerHTML=detHTML(p);TOP.hidden=true;document.title=p.ad+' · Nesim Solmaz Mühendislik';window.scrollTo(0,0)}
+  else{L.innerHTML=listHTML();TOP.hidden=false;document.title='Tamamlanan Projelerimiz · Nesim Solmaz Mühendislik';window.scrollTo(0,lastY);lastY=0}
+}
+window.addEventListener('hashchange',route);route();
 if(window.BEKLENEN)document.getElementById('sB').textContent=window.BEKLENEN;else document.getElementById('sBw').hidden=true;
 document.getElementById('sD').textContent=ALL.reduce(function(a,p){return a+p.daire},0);
 var lb=document.getElementById('lb'),li=lb.querySelector('img');
-L.addEventListener('click',function(e){var t=e.target;if(t.tagName!=='IMG')return;
+L.addEventListener('click',function(e){var t=e.target;if(t.tagName!=='IMG'||!t.closest('.gal'))return;
   if(t.parentNode.classList.contains('thumbs')){var g=t.closest('.gal');g.querySelector('.main').src=t.src;g.querySelectorAll('.thumbs img').forEach(function(i){i.classList.toggle('on',i===t)});return}
   li.src=t.src;lb.classList.add('on')});
 lb.addEventListener('click',function(){lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
-if(location.hash){var el=document.querySelector(location.hash);if(el)setTimeout(function(){el.scrollIntoView()},50)}
 })();
 </script>
 </body>
