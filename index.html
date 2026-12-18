@@ -136,6 +136,8 @@ nav a:hover{opacity:1;background:rgba(127,160,190,.16)}
 .mq a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(6,24,41,.85))}
 .mq span{position:absolute;left:14px;right:14px;bottom:10px;z-index:1;font:700 15px/1.2 Montserrat,sans-serif}
 .mq span small{display:block;font:500 13px Inter,sans-serif;color:#cfe0ef;margin-top:4px}
+.mq em.yr{position:absolute;top:10px;left:10px;z-index:1;font:700 13px/1 Montserrat,sans-serif;font-style:normal;background:rgba(6,24,41,.8);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;color:#fff}
+#imza .bek b{color:#7fd38a}
 #imza .go{display:flex;justify-content:center;margin-top:14px}
 #imza .go a{background:#fff;color:var(--navy);min-height:42px;padding:9px 22px}
 @media(max-width:700px){#imza .tot b{font-size:26px}#imza .ih p{display:none}#imza{padding:18px 0 16px}}
@@ -144,7 +146,7 @@ nav a:hover{opacity:1;background:rgba(127,160,190,.16)}
   <div class="wrap">
     <div class="ih">
       <div><div class="ribbon"><i></i><i></i><i></i></div><h2>Daha önce imzamızı attığımız projelerimiz</h2><p>Milas'ta tamamlayıp sahiplerine teslim ettiğimiz siteler.</p></div>
-      <div class="tot"><div><b id="iP">–</b>tamamlanan proje</div><div><b id="iD">–</b>aile ev sahibi oldu</div></div>
+      <div class="tot"><div><b id="iD">–</b>aile ev sahibi oldu</div><div class="bek"><b id="iB">–</b>yeni konut yapımda ve yolda</div></div>
     </div>
   </div>
   <div class="mq" aria-label="Tamamlanan projelerden fotoğraflar"><div class="mq-t" id="mqT"></div></div>
@@ -154,13 +156,12 @@ nav a:hover{opacity:1;background:rgba(127,160,190,.16)}
 <script>
 (function(){var B=window.BITEN||[];if(!B.length){document.getElementById('imza').hidden=true;return}
 var T=document.getElementById('mqT'),items=[];
-B.forEach(function(p){p.foto.slice(0,2).forEach(function(f){items.push({p:p,f:f})})});
+B=B.filter(function(p){return p.foto&&p.foto.length}).slice().sort(function(a,b){return b.yil-a.yil});B.forEach(function(p){items.push({p:p,f:p.foto[0]})});
 var base=items.slice();while(items.length<8)items=items.concat(base);
-var h=items.map(function(x){return '<a href="projeler/#'+x.p.id+'"><img src="'+x.f+'" alt="'+x.p.ad+'" loading="lazy"><span>'+x.p.ad+'<small>'+(x.p.yil?x.p.yil+' · ':'')+x.p.daire+' daire · '+x.p.blok+' blok</small></span></a>'}).join('');
+var h=items.map(function(x){return '<a href="projeler/#'+x.p.id+'"><img src="'+x.f+'" alt="'+x.p.ad+'" loading="lazy"><em class="yr">'+x.p.yil+'</em><span>'+x.p.ad+'<small>'+x.p.daire+' daire · '+x.p.blok+' blok</small></span></a>'}).join('');
 T.innerHTML=h+h.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
 T.style.setProperty('--d',(items.length*6)+'s');
-document.getElementById('iP').textContent=B.length;
-document.getElementById('iD').textContent=B.reduce(function(a,p){return a+p.daire},0);
+document.getElementById('iD').textContent=(window.BITEN||[]).reduce(function(a,p){return a+p.daire},0);document.getElementById('iB').textContent=window.BEKLENEN||'';if(!window.BEKLENEN)document.querySelector('#imza .bek').hidden=true;
 })();
 </script>
 
