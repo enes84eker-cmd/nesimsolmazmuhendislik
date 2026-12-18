@@ -44,6 +44,7 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
 .nums div{font-size:14px;color:var(--mute)}.nums b{display:block;font:700 36px/1 Montserrat,sans-serif;color:var(--navy);margin-bottom:4px}
 .aile{font:700 20px/1.35 Montserrat,sans-serif;color:var(--navy);border-left:4px solid var(--green);padding:4px 0 4px 16px;margin:0}
 .aile em{font-style:normal;color:var(--green)}
+.loc{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.loc a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}.loc .lb1{background:var(--navy);color:#fff}.loc .lb2{border:1px solid var(--line);color:var(--navy);background:#fff}
 .cta{background:var(--deep);color:#fff;padding:56px 0;text-align:center}
 .cta p{color:#b9cde0;margin:10px 0 24px}
 .wa{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;text-decoration:none;border-radius:999px;padding:15px 28px;font-weight:700}
@@ -64,7 +65,7 @@ footer{background:#040f1b;color:#8ea4b9;font-size:14px;padding:22px 0;text-align
   <div class="ribbon"><i></i><i></i><i></i></div>
   <h1>Tamamlanan Projelerimiz</h1>
   <p>Milas'ta imzamızı attığımız, tamamlayıp sahiplerine teslim ettiğimiz siteler.</p>
-  <div class="stats"><div><b id="sP">–</b>tamamlanan proje</div><div><b id="sB">–</b>blok</div><div><b id="sD">–</b>aile ev sahibi oldu</div></div>
+  <div class="stats"><div><b id="sD">–</b>aile ev sahibi oldu</div><div id="sBw"><b id="sB" style="color:#7fd38a">–</b>yeni konut yapımda ve yolda</div></div>
 </div></section>
 
 <main id="list"></main>
@@ -81,7 +82,7 @@ footer{background:#040f1b;color:#8ea4b9;font-size:14px;padding:22px 0;text-align
 <script>document.write('<script src="../biten.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
-var B=window.BITEN||[],L=document.getElementById('list');
+var ALL=window.BITEN||[],B=ALL.filter(function(p){return p.foto&&p.foto.length}).sort(function(a,b){return b.yil-a.yil}),L=document.getElementById('list');
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 L.innerHTML=B.map(function(p){
   var f=p.foto.map(function(x){return '../'+x});
@@ -90,11 +91,10 @@ L.innerHTML=B.map(function(p){
    (f.length>1?'<div class="thumbs">'+f.map(function(x,i){return '<img src="'+x+'" alt="" loading="lazy"'+(i?'':' class="on"')+'>'}).join('')+'</div>':'')+'</div>'+
    '<div><div class="ribbon"><i></i><i></i><i></i></div><h2>'+esc(p.ad)+'</h2>'+
    '<div class="nums">'+(p.yil?'<div><b>'+p.yil+'</b>yapım yılı</div>':'')+'<div><b>'+p.blok+'</b>blok</div><div><b>'+p.daire+'</b>daire</div></div>'+
-   '<p class="aile"><em>'+p.daire+' daire</em> ile '+p.daire+' aileyi konut sahibi yaptık.</p></div>'+
+   '<p class="aile"><em>'+p.daire+' daire</em> ile '+p.daire+' aileyi konut sahibi yaptık.</p>'+(p.konum?'<div class="loc"><a class="lb1" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+p.konum.join(',')+'">📍 Yerinde gör</a><a class="lb2" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.konum.join(',')+'">🧭 Yol tarifi al</a></div>':'')+'</div>'+
   '</div></section>'}).join('');
-document.getElementById('sP').textContent=B.length;
-document.getElementById('sB').textContent=B.reduce(function(a,p){return a+p.blok},0);
-document.getElementById('sD').textContent=B.reduce(function(a,p){return a+p.daire},0);
+if(window.BEKLENEN)document.getElementById('sB').textContent=window.BEKLENEN;else document.getElementById('sBw').hidden=true;
+document.getElementById('sD').textContent=ALL.reduce(function(a,p){return a+p.daire},0);
 var lb=document.getElementById('lb'),li=lb.querySelector('img');
 L.addEventListener('click',function(e){var t=e.target;if(t.tagName!=='IMG')return;
   if(t.parentNode.classList.contains('thumbs')){var g=t.closest('.gal');g.querySelector('.main').src=t.src;g.querySelectorAll('.thumbs img').forEach(function(i){i.classList.toggle('on',i===t)});return}
