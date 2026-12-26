@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tema Park Residence · Daire Seçimi · Nesim Solmaz Mühendislik</title>
+<meta name="theme-color" content="#061829">
+<link rel="icon" href="../fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2540;--deep:#061829;--ink:#eaf1f7;--mute:#9fb6cc;--line:rgba(255,255,255,.14);--gold:#f2c46b;--gold2:#ffd98f;--blue:#1689d6;--sky:#3bb4ef;--red:#e3261c;--green:#2fae3c;
+  --ok:#5fd38a;--res:#f2b84b;--sold:#e25a50}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,sans-serif;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.eyebrow{font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.rib{display:flex;gap:6px}.rib i{height:4px;width:30px;border-radius:2px;background:var(--red)}.rib i:nth-child(2){background:var(--sky)}.rib i:nth-child(3){background:var(--green)}
+
+/* üst bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(6,24,41,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.top a.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
+.top a.brand img{height:38px}
+.top a.brand b{font:800 15px Montserrat;letter-spacing:.06em;display:block}.top a.brand small{font:600 11px Montserrat;letter-spacing:.08em;opacity:.8;text-transform:uppercase}
+.demo{font:600 12px Inter;color:#1b1300;background:var(--gold);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.top .back{color:#fff;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:640px){.top a.brand small{display:none}.top .back{display:none}}
+
+/* adım başlıkları */
+.step{padding-top:26px;padding-bottom:8px}
+.step h2{font-size:clamp(24px,3.4vw,40px);margin-top:8px}
+.step h2 em{font-style:normal;color:var(--gold2)}
+.step p{color:var(--mute);margin:8px 0 0;max-width:40em}
+
+/* sayaçlar */
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.stat{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 14px 7px 12px;font-size:14px;color:var(--mute)}
+.stat b{font:700 17px Montserrat;color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}.dot.res{background:var(--res);box-shadow:0 0 10px var(--res)}.dot.sold{background:var(--sold)}
+
+/* 1. vaziyet planı */
+.plan{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);margin-top:16px;background:#000;aspect-ratio:848/415}
+.plan img{position:absolute;inset:0;width:100%;height:auto;display:block;filter:saturate(1.05) brightness(.92)}
+.plan::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(6,24,41,.55));pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%);z-index:2;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0}
+.pin span{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:10px;background:rgba(6,24,41,.82);border:1px solid rgba(255,255,255,.55);font:700 15px Montserrat;color:#fff;backdrop-filter:blur(4px);transition:.2s}
+.pin small{display:block;font:600 10.5px Inter;color:var(--ok);margin-top:2px;text-shadow:0 1px 4px #000;white-space:nowrap}
+.pin i{width:2px;height:16px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.1))}
+.pin i::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin:14px 0 0 -3px;box-shadow:0 0 0 4px rgba(242,196,107,.25)}
+.pin:hover span,.pin.on span{background:var(--gold);color:#1b1300;border-color:var(--gold);transform:scale(1.08)}
+.pin.full small{color:var(--sold)}
+@media(max-width:700px){.pin span{min-width:26px;height:26px;font-size:12.5px;border-radius:8px;padding:0 5px}.pin small{display:none}.pin i{height:10px}.pin i::after{margin-top:8px;width:6px;height:6px;margin-left:-2px}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13.5px;margin-top:10px}
+.legend span{display:flex;align-items:center;gap:7px}
+.disc{font-size:11.5px;color:#6f879e;margin-top:8px}
+
+/* 2. blok cephesi */
+#blok{scroll-margin-top:70px}
+.bhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.bnav{display:flex;gap:8px;align-items:center}
+.bnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:18px}
+.bsel{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding-bottom:4px}
+.bsel button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:7px 12px;font:700 14px Montserrat}
+.bsel button[aria-pressed=true]{background:var(--gold);color:#1b1300;border-color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;min-height:40px}
+.chip[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.facade{position:relative;margin-top:16px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#0b2038 0%,#132c48 55%,#1e3a55 100%)}
+.facade{overflow-x:auto;scrollbar-width:thin}.facade svg{display:block;width:100%;height:auto}
+@media(max-width:700px){.facade svg{width:auto;min-width:720px;height:auto}.top .demo{font-size:11px;padding:4px 9px}.top .demo i{display:none}}.demo i{font-style:normal}
+.u{cursor:pointer}
+.u .win{transition:fill .2s,opacity .2s}
+.u .lab{font:700 15px Montserrat;fill:#fff;pointer-events:none}
+.u .tag{transition:.2s}
+.u:hover .win,.u.on .win{fill:#ffe6a6!important;opacity:1!important}
+.u:hover .frame,.u.on .frame{stroke:var(--gold2);stroke-width:4}
+.u.dim{opacity:.22}
+.mh{display:none}@media(max-width:700px){.mh{display:inline}}
+.hint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--mute);font-size:13.5px;margin-top:10px}
+
+/* 3. daire kartı */
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(3,12,22,.6);backdrop-filter:blur(3px)}
+.sheet.open{display:flex}
+.card{width:min(960px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#0d2a47,#0a2036);border:1px solid var(--line);border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.5);animation:up .28s ease}
+@media(min-width:900px){.sheet{align-items:center}.card{border-radius:24px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.ch{display:flex;align-items:flex-start;gap:14px;padding:20px 22px 6px}
+.ch h3{font-size:clamp(24px,3vw,32px)}
+.ch .x{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:18px;flex:none}
+.st{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px;font:700 13px Montserrat;margin-top:8px}
+.st.ok{background:rgba(95,211,138,.14);color:var(--ok)}.st.res{background:rgba(242,184,75,.15);color:var(--res)}.st.sold{background:rgba(226,90,80,.15);color:var(--sold)}
+.cb{padding:6px 22px 24px}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0 0}
+.specs div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.specs small{display:block;color:var(--mute);font-size:12.5px}.specs b{font:700 17px Montserrat}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:6px}
+.gal figure{flex:0 0 clamp(200px,32%,300px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block}
+.gal figcaption{font-size:13px;color:var(--mute);margin-top:5px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;min-height:48px;border:0;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1b1300}.btn.line{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:12.5px;color:#7e97ad;margin-top:10px}
+
+/* randevu */
+.rf{display:none;margin-top:18px;border:1px solid rgba(242,196,107,.35);border-radius:18px;padding:16px;background:rgba(242,196,107,.05)}
+.rf.open{display:block}
+.rf h4{font:700 18px Montserrat;margin:0 0 4px}
+.rf .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.rf .g2{grid-template-columns:1fr}}
+.rf label{display:block;font-size:12.5px;color:var(--mute);margin:10px 0 4px;font-weight:600}
+.rf input,.rf select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(3,12,22,.55);color:#fff;font:inherit;color-scheme:dark}
+.rf input:focus,.rf select:focus{outline:none;border-color:var(--gold)}
+.ok-box{display:none;margin-top:14px;border-radius:14px;padding:14px;background:rgba(95,211,138,.1);border:1px solid rgba(95,211,138,.35)}
+.ok-box.open{display:block}
+.ok-box pre{white-space:pre-wrap;font:13.5px/1.5 Inter;color:#d9efe0;margin:8px 0 0;background:rgba(0,0,0,.25);border-radius:10px;padding:10px}
+
+footer{color:#6f879e;font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../mark.png" alt="Solmaz Grup"><span><b>TEMA PARK RESIDENCE</b><small>Nesim Solmaz Mühendislik</small></span></a>
+  <span class="demo">Deneme<i> sürümü · örnek veri</i></span>
+  <a class="back" href="../">← Ana sayfa</a>
+</div></header>
+
+<main>
+  <section class="wrap step" id="plan">
+    <div class="rib"><i></i><i></i><i></i></div>
+    <div class="eyebrow" style="margin-top:12px">01 · Vaziyet planı</div>
+    <h2>Bloğunuzu <em>seçin.</em></h2>
+    <p>Fotoğraf üzerindeki harflere dokunarak bloğu açın. Her blokta kaç dairenin müsait olduğu anlık görünür.</p>
+    <div class="stats" id="tot"></div>
+    <div class="plan" id="planBox"><img src="../tp/night.jpg" alt="Tema Park Residence gece hava görünümü"></div>
+    <div class="legend"><span><i class="dot ok"></i>Müsait</span><span><i class="dot res"></i>Rezerve</span><span><i class="dot sold"></i>Satıldı</span></div>
+    <div class="disc">Proje görselleri temsilidir. Bu sayfa deneme amaçlıdır; blok, daire ve durum bilgileri örnek veridir.</div>
+  </section>
+
+  <section class="wrap step" id="blok">
+    <div class="bhead">
+      <div>
+        <div class="eyebrow">02 · Daire durumu</div>
+        <h2 id="bTitle">A Blok</h2>
+      </div>
+      <div class="bnav"><button type="button" id="bPrev" aria-label="Önceki blok">‹</button><button type="button" id="bNext" aria-label="Sonraki blok">›</button></div>
+    </div>
+    <div class="bsel" id="bsel"></div>
+    <div class="stats" id="bStats"></div>
+    <div class="filters" id="filters"></div>
+    <div class="facade" id="facade"></div>
+    <div class="hint">👆 Bir daireye dokunun: detaylar ve randevu formu açılır.<span class="mh"> Cepheyi sağa kaydırarak diğer daireleri görün.</span></div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="uTitle">
+  <div class="card">
+    <div class="ch">
+      <div>
+        <div class="eyebrow" id="uEyebrow">A Blok · 3. kat</div>
+        <h3 id="uTitle">A305</h3>
+        <span class="st ok" id="uSt">Müsait</span>
+      </div>
+      <button type="button" class="x" id="uX" aria-label="Kapat">✕</button>
+    </div>
+    <div class="cb">
+      <div class="specs" id="uSpecs"></div>
+      <div class="gal" id="uGal"></div>
+      <div class="acts">
+        <button type="button" class="btn gold" id="uRdv">📅 Randevu al</button>
+        <a class="btn line" id="uWa" href="#" target="_blank" rel="noopener">💬 WhatsApp'tan sor</a>
+      </div>
+      <div class="note" id="uNote"></div>
+
+      <form class="rf" id="rf">
+        <h4>Randevu</h4>
+        <div class="note" style="margin-top:0">Tema Park satış ofisi · Milas</div>
+        <div class="g2">
+          <div><label for="rAd">Ad soyad</label><input id="rAd" required autocomplete="name"></div>
+          <div><label for="rTel">Telefon</label><input id="rTel" required inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></div>
+        </div>
+        <div class="g2">
+          <div><label for="rDaire">Daire</label><select id="rDaire"></select></div>
+          <div><label for="rTur">Görüşme</label><select id="rTur"><option>Satış ofisinde görüşme</option><option>Yerinde tur</option><option>Telefonla görüşme</option></select></div>
+        </div>
+        <div class="g2">
+          <div><label for="rTarih">Tarih</label><input type="date" id="rTarih" required></div>
+          <div><label for="rSaat">Saat</label><select id="rSaat"></select></div>
+        </div>
+        <div class="acts"><button type="submit" class="btn gold">Randevu oluştur</button></div>
+        <div class="ok-box" id="okBox"><b>✓ Deneme: randevu talebi hazırlandı.</b>
+          <div class="note" style="margin-top:4px">Canlı sürümde bu mesaj doğrudan Nesim Bey'in WhatsApp'ına gidecek. Şu an hiçbir yere gönderilmedi.</div>
+          <pre id="okMsg"></pre>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">© Nesim Solmaz Mühendislik İnşaat · Tema Park Residence, Milas – Muğla. Görseller temsilidir.</div></footer>
+
+<script>
+(()=>{
+const DENEME=true, WA="905322480435";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+/* Bloklar: fotoğraftaki çatı merkezleri (848×480 görsel koordinatı) */
+const BL=[["A",440,60],["B",345,66],["C",627,68],["D",242,82],["E",128,88],["F",440,88],["G",545,92],["H",335,106],["I",210,122],["J",672,124],["K",555,140],["L",422,158],["M",275,180],["N",577,186],["O",375,228],["P",577,250]];
+const KAT=6, SIRA=6;
+/* daire tipleri: köşe 3+1, orta 2+1, çekirdek yanı 1+1; en üst kat köşeleri 4+1 */
+function tip(k,s){const p=[1,6].includes(s)?"k":[2,5].includes(s)?"o":"c";
+  if(k===KAT&&p==="k")return{oda:"4+1",brut:185,net:150};
+  return p==="k"?{oda:"3+1",brut:145,net:118}:p==="o"?{oda:"2+1",brut:105,net:86}:{oda:"1+1",brut:68,net:55}}
+/* örnek durumlar (sabit, rastgele görünümlü) */
+function durum(b,k,s){let h=0;const t=b+k+"-"+s;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;h=(h^(h>>>13))*2654435761>>>0;const r=(h%1000)/1000;
+  const bonus=(k<=2?0.06:0)+(["A","B","C","D"].includes(b)?0.05:0);return r<0.11+bonus?"sold":r<0.21+bonus?"res":"ok"}
+const U={};BL.forEach(([b])=>{for(let k=1;k<=KAT;k++)for(let s=1;s<=SIRA;s++){const id=b+k+"0"+s;U[id]={id,b,k,s,...tip(k,s),durum:durum(b,k,s),cephe:s<=3?"Güney · havuz manzarası":"Doğu · orman manzarası"}}});
+const ALL=Object.values(U);
+const LBL={ok:"Müsait",res:"Rezerve",sold:"Satıldı"};
+const cnt=list=>({ok:list.filter(u=>u.durum==="ok").length,res:list.filter(u=>u.durum==="res").length,sold:list.filter(u=>u.durum==="sold").length});
+const statsHTML=(c,total)=>(total?`<div class="stat"><b>${total}</b>daire</div>`:"")+`<div class="stat"><i class="dot ok"></i><b>${c.ok}</b>müsait</div><div class="stat"><i class="dot res"></i><b>${c.res}</b>rezerve</div><div class="stat"><i class="dot sold"></i><b>${c.sold}</b>satıldı</div>`;
+$("tot").innerHTML=statsHTML(cnt(ALL),ALL.length);
+
+/* 1. pinler */
+$("planBox").insertAdjacentHTML("beforeend",BL.map(([b,x,y])=>{const c=cnt(ALL.filter(u=>u.b===b));
+  return `<button type="button" class="pin${c.ok?"":" full"}" data-b="${b}" style="left:${x/848*100}%;top:${(y-6)/415*100}%" aria-label="${b} Blok, ${c.ok} müsait daire"><span>${b}</span><small>${c.ok} müsait</small><i></i></button>`}).join(""));
+$("planBox").addEventListener("click",e=>{const p=e.target.closest(".pin");if(!p)return;setBlok(p.dataset.b);$("blok").scrollIntoView()});
+
+/* 2. blok */
+let cur="A",filt="Tümü";
+$("bsel").innerHTML=BL.map(([b])=>`<button type="button" data-b="${b}">${b}</button>`).join("");
+$("bsel").addEventListener("click",e=>{const t=e.target.closest("button");if(t)setBlok(t.dataset.b)});
+const step=d=>{const i=BL.findIndex(x=>x[0]===cur);setBlok(BL[(i+d+BL.length)%BL.length][0])};
+$("bPrev").onclick=()=>step(-1);$("bNext").onclick=()=>step(1);
+const FL=["Tümü","Müsait","1+1","2+1","3+1","4+1"];
+$("filters").innerHTML=FL.map(f=>`<button type="button" class="chip" data-f="${f}">${f}</button>`).join("");
+$("filters").addEventListener("click",e=>{const t=e.target.closest(".chip");if(!t)return;filt=t.dataset.f;draw()});
+
+function facadeSVG(b){
+  const W=1200,H=760,bx=90,bw=W-180,top=120,fh=88,gnd=top+KAT*fh;
+  const core=bw*0.11, uw=(bw-core)/SIRA, cx0=bx+uw*3;
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${b} Blok cephesi">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d33"/><stop offset=".7" stop-color="#1d3a58"/><stop offset="1" stop-color="#3a4f63"/></linearGradient>
+  <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd58a"/><stop offset="1" stop-color="#d98d3a"/></linearGradient>
+  <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3b4f"/><stop offset="1" stop-color="#1a2838"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+  for(let i=0;i<60;i++){const x=(i*197)%W,y=(i*83)%110;s+=`<circle cx="${x}" cy="${y+6}" r="${i%3?0.8:1.3}" fill="#fff" opacity="${.25+(i%4)*.12}"/>`}
+  s+=`<path d="M0 ${gnd+20} Q 300 ${gnd-30} 600 ${gnd+10} T 1200 ${gnd} V${H} H0Z" fill="#0f2a1f"/>`;
+  /* çatı */
+  s+=`<path d="M${bx-30} ${top} L${bx+40} ${top-62} H${bx+bw-40} L${bx+bw+30} ${top}Z" fill="#2c3a4a" stroke="#43566b" stroke-width="2"/>`;
+  s+=`<rect x="${bx-6}" y="${top}" width="${bw+12}" height="${KAT*fh}" fill="#e9e1d4"/>`;
+  s+=`<rect x="${cx0}" y="${top}" width="${core}" height="${KAT*fh}" fill="#d8cfc0"/>`;
+  for(let k=KAT;k>=1;k--){const y=top+(KAT-k)*fh;
+    s+=`<rect x="${bx-14}" y="${y+fh-10}" width="${bw+28}" height="9" rx="2" fill="#f6f2ea"/>`;
+    s+=`<text x="${bx-24}" y="${y+fh/2+6}" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="16" fill="#9fb6cc">${k}. kat</text>`;
+    for(let si=1;si<=SIRA;si++){const id=b+k+"0"+si,u=U[id];const x=bx+(si-1)*uw+(si>3?core:0);
+      const match=filt==="Tümü"||(filt==="Müsait"?u.durum==="ok":u.oda===filt);
+      const lit=u.durum!=="sold";const col=u.durum==="ok"?"var(--ok)":u.durum==="res"?"var(--res)":"var(--sold)";
+      s+=`<g class="u${match?"":" dim"}" data-id="${id}" tabindex="0" role="button" aria-label="${id}, ${u.oda}, ${LBL[u.durum]}">`;
+      if(lit)s+=`<ellipse cx="${x+uw/2}" cy="${y+fh/2}" rx="${uw*.6}" ry="${fh*.7}" fill="url(#glow)"/>`;
+      s+=`<rect class="frame" x="${x+8}" y="${y+10}" width="${uw-16}" height="${fh-26}" rx="4" fill="#1b2633" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>`;
+      const pw=(uw-28)/3;for(let p=0;p<3;p++)s+=`<rect class="win" x="${x+14+p*(pw+0)}" y="${y+16}" width="${pw-4}" height="${fh-38}" rx="2" fill="${lit?"url(#wl)":"url(#wd)"}" opacity="${lit?(u.durum==="res"?.7:.92):.9}"/>`;
+      s+=`<line x1="${x+10}" x2="${x+uw-10}" y1="${y+fh-26}" y2="${y+fh-26}" stroke="#222" stroke-width="2" opacity=".5"/>`;
+      s+=`<rect class="tag" x="${x+uw/2-34}" y="${y+fh/2-17}" width="68" height="28" rx="8" fill="rgba(6,24,41,.82)" stroke="${col}" stroke-width="2"/>`;
+      s+=`<text class="lab" x="${x+uw/2}" y="${y+fh/2+3}" text-anchor="middle">${id}</text>`;
+      s+=`<circle cx="${x+uw-18}" cy="${y+20}" r="6" fill="${col}"/>`;
+      s+=`</g>`}}
+  /* zemin: giriş */
+  s+=`<rect x="${bx-6}" y="${gnd}" width="${bw+12}" height="34" fill="#cfc5b4"/><rect x="${cx0+core*.15}" y="${gnd}" width="${core*.7}" height="34" fill="#3a2a1c"/>`;
+  s+=`<text x="${W/2}" y="${gnd+70}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#fff" opacity=".85">${b} BLOK</text>`;
+  for(let i=0;i<8;i++){const x=60+i*150;s+=`<rect x="${x}" y="${gnd+96}" width="3" height="40" fill="#5b6b7a"/><circle cx="${x+1.5}" cy="${gnd+94}" r="5" fill="#ffd58a"/><circle cx="${x+1.5}" cy="${gnd+94}" r="18" fill="url(#glow)"/>`}
+  return s+"</svg>";
+}
+function draw(){
+  const list=ALL.filter(u=>u.b===cur);
+  $("bTitle").textContent=cur+" Blok";
+  $("bStats").innerHTML=statsHTML(cnt(list),list.length);
+  [...$("bsel").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===cur));
+  [...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===filt));
+  document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("on",p.dataset.b===cur));
+  $("facade").innerHTML=facadeSVG(cur);
+}
+function setBlok(b){cur=b;draw();const bs=$("bsel"),t=bs.querySelector(`[data-b="${b}"]`);if(t)bs.scrollTo({left:t.offsetLeft-bs.clientWidth/2+t.offsetWidth/2,behavior:"smooth"})}
+$("facade").addEventListener("click",e=>{const g=e.target.closest(".u");if(g)openU(g.dataset.id)});
+$("facade").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".u")){e.preventDefault();openU(e.target.closest(".u").dataset.id)}});
+
+/* 3. daire kartı */
+const GAL=[["amfi","Amfi tiyatro ve peyzaj"],["nightpool","Gece havuz alanı"],["pool","Açık yüzme havuzu"],["garden","Bahçeler ve yürüyüş yolları"],["park","Spor ve oyun alanları"],["indoor","Kapalı havuz"],["spa","Spa & wellness"],["cinema","Sinema salonu"],["cafe","Solmaz Cafe"]];
+let curU=null;
+function openU(id){const u=U[id];curU=u;
+  $("uEyebrow").textContent=`${u.b} Blok · ${u.k}. kat`;$("uTitle").textContent=`${u.id} · ${u.oda}`;
+  $("uSt").className="st "+u.durum;$("uSt").innerHTML=`<i class="dot ${u.durum}"></i>${LBL[u.durum]}`;
+  $("uSpecs").innerHTML=[["Oda",u.oda],["Brüt / net",`${u.brut} / ${u.net} m²`],["Kat",`${u.k}. kat`],["Cephe",u.cephe],["Blok",`${u.b} Blok`],["Teslim","Çok yakında"]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("");
+  $("uGal").innerHTML=GAL.map(([f,c])=>`<figure><img src="../tp/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+  const sold=u.durum==="sold";
+  $("uRdv").disabled=sold;$("uRdv").textContent=sold?"Bu daire satıldı":"📅 Randevu al";
+  $("uNote").textContent=sold?"Bu daire satılmıştır. Aynı tipteki müsait daireler için bloktaki yeşil işaretli dairelere bakabilirsiniz.":u.durum==="res"?"Bu daire şu an rezerve. Rezervasyon düşerse size haber verebiliriz; randevu talebi bırakabilirsiniz.":"Daire fotoğrafları ve kat planı proje ilerledikçe eklenecektir.";
+  const waTxt=`Merhaba, Tema Park Residence ${u.id} (${u.b} Blok, ${u.k}. kat, ${u.oda}) hakkında bilgi almak istiyorum.`;
+  $("uWa").href=DENEME?"#":`https://wa.me/${WA}?text=${encodeURIComponent(waTxt)}`;
+  $("uWa").onclick=DENEME?(e=>{e.preventDefault();showOk(waTxt)}):null;
+  $("rf").classList.remove("open");$("okBox").classList.remove("open");
+  $("rDaire").innerHTML=ALL.filter(x=>x.b===u.b&&x.durum!=="sold").map(x=>`<option${x.id===u.id?" selected":""}>${x.id} · ${x.k}. kat · ${x.oda} · ${LBL[x.durum]}</option>`).join("");
+  $("sheet").classList.add("open");document.body.style.overflow="hidden";$("uX").focus();
+  document.querySelectorAll(".u").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
+}
+function closeU(){$("sheet").classList.remove("open");document.body.style.overflow="";document.querySelectorAll(".u.on").forEach(g=>g.classList.remove("on"))}
+$("uX").onclick=closeU;$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeU()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("open"))closeU()});
+$("uRdv").onclick=()=>{$("rf").classList.add("open");$("rf").scrollIntoView({block:"nearest",behavior:"smooth"});setTimeout(()=>$("rAd").focus(),250)};
+
+/* randevu alanları */
+const t0=new Date();t0.setDate(t0.getDate()+1);const iso=d=>d.toISOString().slice(0,10);
+$("rTarih").min=iso(new Date());$("rTarih").value=iso(t0);
+$("rSaat").innerHTML=Array.from({length:19},(_,i)=>{const h=9+Math.floor(i/2),m=i%2?"30":"00";return `<option>${String(h).padStart(2,"0")}:${m}</option>`}).join("");
+function showOk(txt){$("rf").classList.add("open");$("okMsg").textContent=txt;$("okBox").classList.add("open");$("okBox").scrollIntoView({block:"nearest",behavior:"smooth"})}
+$("rf").addEventListener("submit",e=>{e.preventDefault();
+  const tr=new Date($("rTarih").value+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+  const txt=`Merhaba Nesim Bey, siteden randevu talebi:\n\nAd soyad: ${$("rAd").value.trim()}\nTelefon: ${$("rTel").value.trim()}\nDaire: Tema Park ${$("rDaire").value}\nGörüşme: ${$("rTur").value}\nTarih: ${tr}\nSaat: ${$("rSaat").value}`;
+  if(DENEME)showOk(txt);else location.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+});
+
+setBlok("A");
+})();
+</script>
+</body>
+</html>
